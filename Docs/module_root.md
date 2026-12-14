@@ -228,8 +228,7 @@ async def main() -> None
 | `OPENROUTER_BASE_URL` | `str` | `os.getenv('OPENROUTER_BASE_URL', 'https://openrouter.ai/api/v1')` | L162 |
 | `LLM_MODEL_NAME` | `str` | `os.getenv('LLM_MODEL_NAME', 'mistralai/Mixtral-8x7B-Instruct-v0.1')` | L165 |
 | `PRIMARY_MODEL` | `str` | `os.getenv('PRIMARY_MODEL', f'freetoken:{LLM_MODEL_NAME}')` | L168 |
-| `NOMORAL_MODEL` | `str` | `os.getenv('NOMORAL_MODEL', PRIMARY_MODEL)` | L171 |
-| `QUICK_MODEL` | `str` | `os.getenv('QUICK_MODEL', 'ollama:krith/mistral-nemo-instruct-2407-abliterated:IQ...` | L174 |
+| `QUICK_MODEL` | `str` | `os.getenv('QUICK_MODEL', 'ollama:mistral-nemo:12b')` | L174 |
 | `CLASSIFIER_MODEL` | `str` | `os.getenv('CLASSIFIER_MODEL', 'ollama:qwen2.5:3b')` | L177 |
 | `VIBE_MODEL` | `str` | `os.getenv('VIBE_MODEL', 'ollama:llama3.2:3b')` | L180 |
 | `_raw_vision_model` | `str` | `os.getenv('VISION_MODEL', '').strip()` | L185 |
@@ -248,7 +247,7 @@ async def main() -> None
 | `PARALLEL_PLANNER_MODEL` | `str` | `os.getenv('PARALLEL_PLANNER_MODEL', CLASSIFIER_MODEL)` | L229 |
 | `PARALLEL_MAX_TASKS` | `int` | `int(os.getenv('PARALLEL_MAX_TASKS', '8'))` | L230 |
 | `PARALLEL_STEP_TIMEOUT` | `float` | `float(os.getenv('PARALLEL_STEP_TIMEOUT', '120.0'))` | L231 |
-| `REACT_MODEL` | `str` | `os.getenv('REACT_MODEL', NOMORAL_MODEL)` | L235 |
+| `REACT_MODEL` | `str` | `os.getenv('REACT_MODEL', PRIMARY_MODEL)` | L235 |
 | `REACT_MAX_STEPS` | `int` | `int(os.getenv('REACT_MAX_STEPS', '5'))` | L238 |
 | `REACT_STEP_TIMEOUT` | `float` | `float(os.getenv('REACT_STEP_TIMEOUT', '120.0'))` | L239 |
 | `REACT_MAX_OBSERVATION_LENGTH` | `int` | `int(os.getenv('REACT_MAX_OBSERVATION_LENGTH', '1200'))` | L240 |

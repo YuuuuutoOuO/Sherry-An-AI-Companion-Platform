@@ -28,8 +28,8 @@
 
 | 用途 | 預設模型 | 說明 |
 |---|---|---|
-| `PRIMARY_MODEL` | `krith/mistral-nemo-instruct-2407-abliterated:IQ4_XS` / Gemini 1.5 Flash | 核心擬真對話與複雜工具規劃 |
-| `QUICK_MODEL` / `CLASSIFIER` | `mannix/llama3.1-8b-abliterated` | 意圖路由判斷、快速分類與即時摘要 |
+| `PRIMARY_MODEL` | `mistral-nemo:12b` / Gemini 1.5 Flash | 核心擬真對話與複雜工具規劃 |
+| `QUICK_MODEL` / `CLASSIFIER` | `llama3.1:8b` | 意圖路由判斷、快速分類與即時摘要 |
 | `VIBE_MODEL` / `SUMMARY` | 輕量化模型 | 頻道氣氛推論與定期世界記憶歸檔 |
 | Context 視窗 | `num_ctx = 16384` | 動態 Token 預算與 Prefix Caching 最優化 |
 

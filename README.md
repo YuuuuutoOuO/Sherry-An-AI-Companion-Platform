@@ -265,7 +265,7 @@ WEB_UI_HTTPS=True
 
 ```bash
 # 對話與推理模型 (Ollama)
-ollama pull krith/mistral-nemo-instruct-2407-abliterated:IQ4_XS
+ollama pull mistral-nemo:12b
 ollama pull qwen2.5:3b
 
 # 視覺辨識模型 (多模態圖片理解)

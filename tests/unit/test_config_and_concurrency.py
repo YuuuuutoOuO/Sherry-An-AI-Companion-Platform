@@ -227,7 +227,7 @@ class TestUpdateSettingBooleanParsing:
             assert settings.update_setting("ADMIN_USER_IDS", [str(snowflake_id)]) is True
             assert settings.ADMIN_USER_IDS == [snowflake_id]
             assert settings.ADMIN_USER_IDS[0] == snowflake_id
-            assert settings.ADMIN_USER_IDS[0] != 425311733503229950
+            assert settings.ADMIN_USER_IDS[0] != 123456789012345600
 
             # Schema export should serialize as string to protect browser JSON.parse
             editable = get_editable_settings()
@@ -236,7 +236,7 @@ class TestUpdateSettingBooleanParsing:
             # Act 2: Scalar setting with snowflake
             assert settings.update_setting("HEALTH_ALERT_CHANNEL_ID", str(snowflake_id)) is True
             assert settings.HEALTH_ALERT_CHANNEL_ID == snowflake_id
-            assert settings.HEALTH_ALERT_CHANNEL_ID != 425311733503229950
+            assert settings.HEALTH_ALERT_CHANNEL_ID != 123456789012345600
 
             editable = get_editable_settings()
             assert editable["HEALTH_ALERT_CHANNEL_ID"]["value"] == str(snowflake_id)

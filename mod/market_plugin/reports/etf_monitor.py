@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import os
 from collections.abc import Callable
 from datetime import datetime, timedelta, timezone
 from typing import TYPE_CHECKING, Any
@@ -27,7 +28,8 @@ try:
 except ImportError:
     _YF_AVAILABLE = False
 
-TARGET_USER_TAG = "<@123456789012345678>"
+_TARGET_USER_ID: str = os.getenv("ETF_TARGET_USER_ID", "").strip()
+TARGET_USER_TAG: str = f"<@{_TARGET_USER_ID}>" if _TARGET_USER_ID else ""
 
 
 def _fetch_etf_quote(ticker: str) -> tuple[float, float] | None:
@@ -84,10 +86,11 @@ async def check_etf_premium(
             continue
         market_price, premium = quote
         if abs(premium) > 1.0:
+            tag_line = f"\n提醒: {TARGET_USER_TAG}" if TARGET_USER_TAG else ""
             alert = (
                 f"🚨 **台股 ETF 溢折價警報**\n"
                 f"標的: `{ticker}` | 市價: `{market_price:.2f}`\n"
-                f"預估溢折價: **{premium:.2f}%**\n"
-                f"提醒: {TARGET_USER_TAG}"
+                f"預估溢折價: **{premium:.2f}%**"
+                f"{tag_line}"
             )
             await channel.send(alert)
