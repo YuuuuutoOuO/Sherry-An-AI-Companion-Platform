@@ -26,7 +26,6 @@ from .contracts import (
     GateResult,
     Persona,
     SocialEvent,
-    TriggerType,
     looks_like_canned_fallback,
 )
 from .gate import SpeechGate
@@ -170,7 +169,7 @@ class SocialDirector:
         score: float = 0.0,
         trigger_ref: str = "",
     ) -> int:
-        return self.repository.record_decision(
+        return int(self.repository.record_decision(
             channel_id=event.channel_id,
             guild_id=event.guild_id,
             scene_id=event.scene_id,
@@ -183,7 +182,7 @@ class SocialDirector:
             reasons=list(reasons),
             gate=gate.to_dict() if gate is not None else {"allow": False},
             now=time.time(),
-        )
+        ))
 
     def record_speak(
         self,
@@ -211,7 +210,7 @@ class SocialDirector:
                 gate=gate,
                 score=score,
             )
-        return self.repository.record_decision(
+        return int(self.repository.record_decision(
             channel_id=event.channel_id,
             guild_id=event.guild_id,
             scene_id=scene_id if scene_id is not None else event.scene_id,
@@ -227,7 +226,7 @@ class SocialDirector:
             model=model,
             tokens=tokens,
             now=time.time(),
-        )
+        ))
 
     # ------------------------------------------------------------------
     # 房間狀態

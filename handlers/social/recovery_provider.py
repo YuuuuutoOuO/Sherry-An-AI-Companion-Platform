@@ -15,7 +15,6 @@ from typing import Any
 import discord
 from core.recovery.base import Recoverable, SnapshotMetadata
 from handlers.social.task_registry import InFlightTask, get_in_flight_registry
-import settings
 
 logger = logging.getLogger(__name__)
 

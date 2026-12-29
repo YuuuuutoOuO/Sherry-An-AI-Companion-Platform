@@ -67,9 +67,9 @@ class ReplyBuffer:
         with self._lock:
             self._prune_locked(time.time())
             if predicate is None:
-                drained = [event for event, _inserted in self._items.values()]
+                all_drained = [event for event, _inserted in self._items.values()]
                 self._items.clear()
-                return drained
+                return all_drained
             drained: list[ChatEvent] = []
             for key, (event, _inserted) in list(self._items.items()):
                 if predicate(event):

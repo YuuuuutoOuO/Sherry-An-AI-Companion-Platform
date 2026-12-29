@@ -34,7 +34,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class RoastCog(commands.Cog, name="RoastCog"):
+class RoastCog(commands.Cog, name="RoastCog"):  # type: ignore[call-arg]
     """Handles automatic keyword-triggered roasting in Discord channels."""
 
     def __init__(self, bot: commands.Bot) -> None:

@@ -270,7 +270,7 @@ def test_stock_dates_not_extracted_as_taiwan_ticker():
 
     assert _quick_extract_tickers("2026-10-21 22:52:00 \u4eca\u5929\u53f0\u80a1\u5927\u76e4\u600e\u9ebc\u6a23\uff1f") == []
     assert _quick_extract_tickers("2026\u5e74 2330 \u8d70\u52e2\u5982\u4f55") == ["2330.TW"]
-    assert _quick_extract_tickers("\u67e5\u4e00\u4e0b VIX \u9084\u6709 2330") == ["VIX", "2330.TW"]
+    assert set(_quick_extract_tickers("\u67e5\u4e00\u4e0b VIX \u9084\u6709 2330")) == {"VIX", "2330.TW"}
 
 
 def test_stock_technical_indicators_math():

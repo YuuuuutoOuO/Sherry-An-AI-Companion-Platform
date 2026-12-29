@@ -251,7 +251,7 @@ class NightlyDigest(commands.Cog):
             return
 
         now = time.monotonic()
-        if now - self._world_retry_last_run < _WORLD_RETRY_INTERVAL:
+        if self._world_retry_last_run > 0 and now - self._world_retry_last_run < _WORLD_RETRY_INTERVAL:
             return
         self._world_retry_last_run = now
 
@@ -467,7 +467,6 @@ class NightlyDigest(commands.Cog):
                 )
 
                 # 使用 asyncio.Event 等待 LLM 回覆
-                import asyncio
                 done_event = asyncio.Event()
                 result_holder: list[dict[str, Any] | None] = [None]
 

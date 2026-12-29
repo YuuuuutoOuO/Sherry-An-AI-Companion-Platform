@@ -222,7 +222,7 @@ def _serialize_event(event: StreamEvent) -> dict[str, object]:
 
 async def _handle_livestream_screen() -> str:
     """Renders the HTML5 / YouTube fullscreen live display UI."""
-    return await render_template("livestream.html")
+    return str(await render_template("livestream.html"))
 
 
 async def _handle_get_state() -> tuple[Response, int]:
@@ -497,7 +497,10 @@ def _keep_display_awake() -> None:
         ES_CONTINUOUS: int = 0x80000000
         ES_DISPLAY_REQUIRED: int = 0x00000002
         ES_SYSTEM_REQUIRED: int = 0x00000001
-        ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS | ES_DISPLAY_REQUIRED | ES_SYSTEM_REQUIRED)
+        windll = getattr(ctypes, "windll", None)
+        if windll is None:
+            return
+        windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS | ES_DISPLAY_REQUIRED | ES_SYSTEM_REQUIRED)
         logger.info("Display keep-awake activated (SetThreadExecutionState). Screen will not lock during livestream.")
     except Exception as exc:
         logger.warning("Could not activate display keep-awake (non-Windows platform?): %s", exc)
@@ -508,7 +511,10 @@ def _restore_display_sleep() -> None:
     try:
         import ctypes
         ES_CONTINUOUS: int = 0x80000000
-        ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS)
+        windll = getattr(ctypes, "windll", None)
+        if windll is None:
+            return
+        windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS)
         logger.info("Display keep-awake deactivated. Normal sleep/lock behavior restored.")
     except Exception as exc:
         logger.warning("Could not restore display sleep settings: %s", exc)

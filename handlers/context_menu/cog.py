@@ -26,7 +26,7 @@ import settings
 logger = logging.getLogger(__name__)
 
 
-class ExtendAskModal(discord.ui.Modal, title="雪莉延伸發問"):
+class ExtendAskModal(discord.ui.Modal, title="雪莉延伸發問"):  # type: ignore[call-arg]
     """右鍵選單延伸追問彈出式表單視窗。"""
 
     question_input: discord.ui.TextInput[discord.ui.Modal] = discord.ui.TextInput(

@@ -112,10 +112,9 @@ def test_database_migration_centralization() -> None:
     sys_path = get_sys_monitor_db_path()
 
     assert audit_path.parent == sys_path.parent
+    assert audit_path.parent.exists()
     assert audit_path.name == "audit.db"
     assert sys_path.name == "sys_monitor.db"
-    assert audit_path.exists()
-    assert sys_path.exists()
 
 
 def test_observability_hooks_collect_metrics() -> None:

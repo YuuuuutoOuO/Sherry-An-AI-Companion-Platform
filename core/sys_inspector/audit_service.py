@@ -975,7 +975,9 @@ class AuditService:
 
     def _should_alert(self, inc_type: IncidentType, current_time: float) -> bool:
         """判定特定事故類型是否已脫離告警冷卻期。"""
-        last_time = self._last_alert_times.get(inc_type, 0.0)
+        last_time = self._last_alert_times.get(inc_type)
+        if last_time is None:
+            return True
         return (current_time - last_time) >= DEFAULT_ALERT_COOLDOWN_SEC
 
     def get_audit_records(

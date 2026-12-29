@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 # 1. 股票新增 Modal
 # ===========================================================================
 
-class StockAddModal(ui.Modal, title="📈 新增自選股票追蹤"):
+class StockAddModal(ui.Modal, title="📈 新增自選股票追蹤"):  # type: ignore[call-arg]
     """彈出式新增股票代號表單。"""
 
     list_type_input: Any = ui.TextInput(
@@ -65,7 +65,7 @@ class StockAddModal(ui.Modal, title="📈 新增自選股票追蹤"):
 # 2. PTCG 卡片新增 Modal
 # ===========================================================================
 
-class CardAddModal(ui.Modal, title="🃏 新增 PTCG 卡片追蹤"):
+class CardAddModal(ui.Modal, title="🃏 新增 PTCG 卡片追蹤"):  # type: ignore[call-arg]
     """彈出式新增 PTCG 卡片追蹤表單。"""
 
     name_input: Any = ui.TextInput(

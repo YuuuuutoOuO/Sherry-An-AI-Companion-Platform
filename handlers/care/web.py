@@ -57,10 +57,10 @@ def _get_engine() -> CareEngine:
     if _bot_instance is not None:
         cog = getattr(_bot_instance, "get_cog", lambda name: None)("CareCog")
         engine = getattr(cog, "engine", None)
-        if engine is not None:
+        if isinstance(engine, CareEngine):
             return engine
         engine = getattr(_bot_instance, "care_engine", None)
-        if engine is not None:
+        if isinstance(engine, CareEngine):
             return engine
     from . import get_care_engine
 

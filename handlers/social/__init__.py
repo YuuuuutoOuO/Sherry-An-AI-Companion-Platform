@@ -71,7 +71,10 @@ class SocialChat(commands.Cog):
 
     def _spawn_background(self, coro: Awaitable[Any], *, name: str) -> asyncio.Task[Any]:
         """建立背景任務並保留強引用，完成後自動移除。"""
-        task = asyncio.create_task(coro, name=name)
+        async def _runner() -> Any:
+            return await coro
+
+        task: asyncio.Task[Any] = asyncio.create_task(_runner(), name=name)
         self._background_tasks.add(task)
         task.add_done_callback(self._background_tasks.discard)
         task.add_done_callback(self._log_background_result)

@@ -83,7 +83,7 @@ class _FakeMessage:
 # 1. 意圖直通測試 Modal
 # ===========================================================================
 
-class PromptTestModal(discord.ui.Modal, title="🧪 意圖直通與 Prompt 測試"):
+class PromptTestModal(discord.ui.Modal, title="🧪 意圖直通與 Prompt 測試"):  # type: ignore[call-arg]
     """彈出式 Prompt 測試表單。"""
 
     intent_input: Any = discord.ui.TextInput(

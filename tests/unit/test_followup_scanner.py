@@ -5,15 +5,13 @@
 
 from __future__ import annotations
 
-import asyncio
-from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
 from handlers.care.followup_scanner import FollowupScanner, is_within_active_hours
-from handlers.care.repository import CareRepository, CareSurferConfig
+from handlers.care.repository import CareRepository
 
 
 @pytest.fixture
@@ -73,7 +71,7 @@ async def test_scanner_on_bot_spoke_launches_task(temp_repo: CareRepository):
     scanner = FollowupScanner(mock_engine)
     mock_bot = MagicMock()
 
-    with patch.object(scanner, "_run_ladder", new_callable=AsyncMock) as mock_ladder:
+    with patch.object(scanner, "_run_ladder", new_callable=AsyncMock):
         await scanner.on_bot_spoke("123456", mock_bot, speak_timestamp=100.0)
         assert "123456" in scanner._tasks
         first_task = scanner._tasks["123456"]
@@ -140,7 +138,7 @@ async def test_scanner_detects_human_message_and_replies(temp_repo: CareReposito
     mock_bot.get_channel.return_value = mock_channel
     scanner._last_speak_times["123456"] = 100.0
 
-    with patch("asyncio.sleep", new_callable=AsyncMock) as mock_sleep, \
+    with patch("asyncio.sleep", new_callable=AsyncMock), \
          patch("handlers.care.followup_scanner.is_within_active_hours", return_value=True), \
          patch.object(scanner, "_generate_and_reply", new_callable=AsyncMock, return_value=True) as mock_reply:
 
@@ -184,7 +182,7 @@ async def test_scanner_stays_silent_when_no_human_response(temp_repo: CareReposi
     mock_bot.get_channel.return_value = mock_channel
     scanner._last_speak_times["123456"] = 100.0
 
-    with patch("asyncio.sleep", new_callable=AsyncMock) as mock_sleep, \
+    with patch("asyncio.sleep", new_callable=AsyncMock), \
          patch("handlers.care.followup_scanner.is_within_active_hours", return_value=True), \
          patch.object(scanner, "_generate_and_reply", new_callable=AsyncMock, return_value=True) as mock_reply:
 

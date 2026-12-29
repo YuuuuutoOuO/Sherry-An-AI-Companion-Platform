@@ -9,7 +9,6 @@ from __future__ import annotations
 import asyncio
 import io
 import logging
-import time
 from typing import Any, Callable
 import wave
 
@@ -75,7 +74,7 @@ def resample_pcm_to_16k_mono(
             samples = np.interp(target_x, source_x, samples)
 
     clipped = np.clip(np.rint(samples), -32768, 32767).astype("<i2")
-    return clipped.tobytes()
+    return bytes(clipped.tobytes())
 
 
 def pcm_to_wav(

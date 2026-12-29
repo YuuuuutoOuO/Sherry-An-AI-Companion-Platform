@@ -147,9 +147,12 @@ class VoiceCog(commands.Cog):
             self._tts = await asyncio.to_thread(TextToSpeech)
             if self._stt:
                 await asyncio.to_thread(self._stt.warmup)
+            def _on_speech_detected() -> None:
+                self._barge_in.on_user_speech_detected()
+
             self._recorder = VoiceRecorder(
                 self._vad,
-                on_speech_detected=self._barge_in.on_user_speech_detected,
+                on_speech_detected=_on_speech_detected,
             )
         except Exception as e:
             logger.error("語音模型載入失敗: %s", e)
@@ -169,9 +172,11 @@ class VoiceCog(commands.Cog):
 
             listen_task = asyncio.create_task(self._listen_loop(guild_id))
             self._listen_tasks[guild_id] = listen_task
-            listen_task.add_done_callback(
-                lambda task, gid=guild_id: self._on_listen_task_done(gid, task)
-            )
+
+            def _done_cb(task: asyncio.Task[Any]) -> None:
+                self._on_listen_task_done(guild_id, task)
+
+            listen_task.add_done_callback(_done_cb)
             logger.info("已加入語音頻道: %s (receive sink 已掛載)", getattr(channel, "name", guild_id))
         except Exception as e:
             logger.error("加入語音頻道失敗: %s", e)

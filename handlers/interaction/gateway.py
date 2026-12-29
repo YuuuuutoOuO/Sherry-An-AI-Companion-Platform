@@ -10,7 +10,6 @@ import discord
 import settings
 from handlers.interaction.contracts import (
     AUTONOMOUS_POLICY,
-    FULL_MENTION_POLICY,
     ToolPolicy,
     TurnMode,
     TurnRequest,

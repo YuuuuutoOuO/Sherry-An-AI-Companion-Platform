@@ -3,12 +3,13 @@ from __future__ import annotations
 import time
 from collections import deque
 from pathlib import Path
+from typing import Any
 
 from .contracts import ChatEvent, TurnDecision
 from .ledger import ContactLedger
 
 
-def _cfg(config: object, name: str, default: object) -> object:
+def _cfg(config: object, name: str, default: Any) -> Any:
     return getattr(config, name, default)
 
 
@@ -60,7 +61,7 @@ class ReplyPolicy:
     def decide_mention(
         self,
         events: list[ChatEvent],
-        runtime: object,
+        runtime: Any,
         config: object,
         *,
         now: float,
@@ -82,7 +83,7 @@ class ReplyPolicy:
     def decide_human(
         self,
         events: list[ChatEvent],
-        runtime: object,
+        runtime: Any,
         config: object,
         *,
         now: float,
@@ -210,7 +211,7 @@ class ReplyPolicy:
 
     def decide_proactive(
         self,
-        runtime: object,
+        runtime: Any,
         config: object,
         *,
         now: float,
@@ -247,7 +248,7 @@ class ReplyPolicy:
             trigger="proactive",
         )
 
-    def _pick_target(self, events: list[ChatEvent], runtime: object) -> str:
+    def _pick_target(self, events: list[ChatEvent], runtime: Any) -> str:
         if not events:
             return ""
         for event in reversed(events):

@@ -25,7 +25,7 @@ import sqlite3
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Mapping, Sequence
+from typing import Any, Mapping, Sequence
 
 import settings
 from core.db import get_db_connection
@@ -358,7 +358,7 @@ def _source_priority(category: str) -> float:
     return _SOURCE_PRIORITY.get(str(category).strip().lower(), 0.4)
 
 
-def _bm25_normalize(rows: list[Mapping[str, object]]) -> dict[int, float]:
+def _bm25_normalize(rows: Sequence[Mapping[str, Any]]) -> dict[int, float]:
     """將 FTS5 bm25（越小越好、通常為負）正規化到 0–1。"""
     raw_values = [float(r["bm25_raw"]) for r in rows if r["bm25_raw"] is not None]
     max_relevance = max((max(0.0, -value) for value in raw_values), default=0.0)
@@ -494,10 +494,10 @@ def search_facts(
     results: list[RetrievedFact] = []
 
     for row in rows:
-        fact_id = int(row["id"])
+        fact_id = int(str(row["id"]))
         uid = str(row["user_id"])
         category = str(row["category"])
-        importance = int(row["importance"])
+        importance = int(str(row["importance"]))
         affinity = max(
             0.0,
             min(1.0, float(affinity_scores.get(uid, 0.0))),
@@ -506,7 +506,7 @@ def search_facts(
         recency = _recency_score(str(row["updated_at"]), reference_time, half_life)
         importance_norm = _importance_score(importance)
         source = _source_priority(category)
-        cos_sim = max(0.0, min(1.0, float(row.get("cos_sim", 0.0))))
+        cos_sim = max(0.0, min(1.0, float(str(row.get("cos_sim", 0.0)))))
 
         score = (
             normalized_weights.bm25 * bm25_norm
@@ -567,7 +567,7 @@ def search_facts_for_user(
 
 async def asearch_facts(
     query: str,
-    **kwargs: object,
+    **kwargs: Any,
 ) -> list[RetrievedFact]:
     """在專用工作執行緒執行混合檢索；必要時先取得查詢向量。
 

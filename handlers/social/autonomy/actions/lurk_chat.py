@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
 
 from ..contracts import Persona
 from .prompts import build_lurk_chat_prompt, extract_reply, parse_json_reply

@@ -44,7 +44,7 @@ TAIWAN_TZ = timezone(timedelta(hours=8))
 logger = logging.getLogger(__name__)
 
 
-class MarketCog(commands.Cog, name="Market & PTCG"):
+class MarketCog(commands.Cog, name="Market & PTCG"):  # type: ignore[call-arg]
     """股票市場分析與 PTCG 卡片價格追蹤模組。"""
 
     def __init__(self, bot: commands.Bot) -> None:

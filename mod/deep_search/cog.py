@@ -34,7 +34,7 @@ from mod.deep_search.repositories.session_repository import FileSessionRepositor
 logger = logging.getLogger(__name__)
 
 
-class DeepSearchCog(commands.Cog, name="DeepSearch"):
+class DeepSearchCog(commands.Cog, name="DeepSearch"):  # type: ignore[call-arg]
     """多輪自主深度研究與報告推演模組。"""
 
     def __init__(self, bot: commands.Bot) -> None:

@@ -12,7 +12,6 @@ import logging
 import time
 from typing import Any
 
-from core.recovery.base import SnapshotMetadata
 from core.recovery.manager import RecoveryManager, get_recovery_manager
 from core.recovery.storage import RecoveryStorage
 import settings

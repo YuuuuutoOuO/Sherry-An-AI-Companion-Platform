@@ -188,8 +188,17 @@ async def test_web_ui_logs_total_cnt_zero_closes_connection(tmp_path: Path, monk
     """)
     conn.close()
 
+    from core import db as core_db
+
+    orig_get_db = core_db.get_db_connection
     mock_conn = MagicMock(wraps=sqlite3.connect(chat_db, check_same_thread=False))
-    with patch("core.db.get_db_connection", return_value=mock_conn), \
+
+    def _get_db_side_effect(path: Path | str, *args: object, **kwargs: object) -> object:
+        if Path(path).resolve() == chat_db.resolve():
+            return mock_conn
+        return orig_get_db(path, *args, **kwargs)  # type: ignore[arg-type]
+
+    with patch("core.db.get_db_connection", side_effect=_get_db_side_effect), \
          patch("web_ui.server._is_admin_request", return_value=True):
         client = app.test_client()
         resp = await client.get("/api/logs?file=chat_history.db%20[runtime_events]&page=1&size=10")

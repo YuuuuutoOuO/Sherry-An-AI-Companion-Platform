@@ -11,8 +11,6 @@ Unit tests for WebUI Recovery & Resilience Center API endpoints:
 
 from __future__ import annotations
 
-import asyncio
-import time
 from typing import Any
 from unittest.mock import MagicMock, patch
 import pytest

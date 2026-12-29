@@ -68,7 +68,7 @@ class AIAnalyst:
                     model=self.model_name,
                     contents=prompt,
                 )
-                return response.text
+                return str(response.text) if response.text is not None else None
             except APIError as e:
                 err_str = str(e).upper()
                 if getattr(e, "code", None) == 429 or "429" in err_str or "RESOURCE_EXHAUSTED" in err_str:

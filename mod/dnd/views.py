@@ -165,7 +165,7 @@ class CheckRollButton(ui.Button["DndStoryView"]):
                 pass
 
 
-class CustomActionModal(ui.Modal, title="✍️ 自訂冒險行動"):
+class CustomActionModal(ui.Modal, title="✍️ 自訂冒險行動"):  # type: ignore[call-arg]
     """Modal for typing custom action without slash command."""
 
     action_text: Any = ui.TextInput(
@@ -299,7 +299,7 @@ class DndStoryView(ui.View):
         await interaction.response.send_message(embed=embed, ephemeral=True)
 
 
-class DndCreateModal(ui.Modal, title="⚔️ 創建 D&D 冒險者角色卡"):
+class DndCreateModal(ui.Modal, title="⚔️ 創建 D&D 冒險者角色卡"):  # type: ignore[call-arg]
     """D&D 創角彈出表單。"""
 
     name_input: Any = ui.TextInput(
@@ -361,7 +361,7 @@ class DndCreateModal(ui.Modal, title="⚔️ 創建 D&D 冒險者角色卡"):
         await interaction.response.send_message(embed=embed, ephemeral=False)
 
 
-class DndRollModal(ui.Modal, title="🎲 進行 D&D 擲骰判定"):
+class DndRollModal(ui.Modal, title="🎲 進行 D&D 擲骰判定"):  # type: ignore[call-arg]
     """D&D 擲骰彈出表單。"""
 
     dice_input: Any = ui.TextInput(

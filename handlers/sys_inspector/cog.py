@@ -110,7 +110,7 @@ def get_self_monitoring_service() -> AuditService | None:
     return _CURRENT_SERVICE
 
 
-class SysInspectorCog(commands.Cog, name="SysInspector"):
+class SysInspectorCog(commands.Cog, name="SysInspector"):  # type: ignore[call-arg]
     """全景系統硬體監控與延遲稽核守衛 Cog。"""
 
     def __init__(self, bot: commands.Bot, service: AuditService | None = None) -> None:

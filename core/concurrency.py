@@ -82,8 +82,8 @@ def schedule_in_pool(
         func(*args)
         return None
 
-    future = loop.run_in_executor(executor, func, *args)
-    future = asyncio.ensure_future(future)
+    raw_future = loop.run_in_executor(executor, func, *args)
+    future: asyncio.Future[Any] = asyncio.ensure_future(raw_future)
     _PENDING_FUTURES.add(future)
 
     def _on_done(done: asyncio.Future[Any]) -> None:

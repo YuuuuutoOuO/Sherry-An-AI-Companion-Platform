@@ -83,7 +83,7 @@ def format_condition_preview(cond: dict[str, Any]) -> str:
         direction = "高於" if cond.get("direction") in ("above", "cross_above", ">=", ">") else "低於"
         return f"{cond.get('ticker')} {direction} ${target_p:,.2f}{suffix}"
     elif "feed_url" in cond:
-        return f"RSS 訂閱: {cond.get('feed_url')[:30]}..."
+        return f"RSS 訂閱: {str(cond.get('feed_url') or '')[:30]}..."
     elif "query" in cond and ("ai_condition" in cond or "interval_minutes" in cond):
         ai_c = f"（條件：{cond['ai_condition']}）" if cond.get("ai_condition") else ""
         return f"智慧巡檢: 每 {cond.get('interval_minutes', 30)} 分鐘監測「{cond.get('query')}」{ai_c}{suffix}"
@@ -103,7 +103,7 @@ async def _send_quota_error(
     await interaction.response.send_message(f"⚠️ **Spark 配額已滿**：{exc}", ephemeral=True)
 
 
-class PriceTriggerModal(discord.ui.Modal, title="💰 新增/編輯價格監控警報"):
+class PriceTriggerModal(discord.ui.Modal, title="💰 新增/編輯價格監控警報"):  # type: ignore[call-arg]
     """價格監控警報表單。"""
 
     ticker_input: Any = discord.ui.TextInput(
@@ -202,7 +202,7 @@ class PriceTriggerModal(discord.ui.Modal, title="💰 新增/編輯價格監控�
         )
 
 
-class ScheduleTriggerModal(discord.ui.Modal, title="⏰ 新增/編輯定時推播任務"):
+class ScheduleTriggerModal(discord.ui.Modal, title="⏰ 新增/編輯定時推播任務"):  # type: ignore[call-arg]
     """定時排程推播表單。"""
 
     mode_input: Any = discord.ui.TextInput(
@@ -288,7 +288,7 @@ class ScheduleTriggerModal(discord.ui.Modal, title="⏰ 新增/編輯定時推�
         )
 
 
-class RssTriggerModal(discord.ui.Modal, title="📰 新增/編輯 RSS / YouTube 訂閱更新"):
+class RssTriggerModal(discord.ui.Modal, title="📰 新增/編輯 RSS / YouTube 訂閱更新"):  # type: ignore[call-arg]
     """RSS / YouTube 訂閱更新表單。"""
 
     feed_url_input: Any = discord.ui.TextInput(
@@ -365,7 +365,7 @@ class RssTriggerModal(discord.ui.Modal, title="📰 新增/編輯 RSS / YouTube 
         )
 
 
-class WeatherTriggerModal(discord.ui.Modal, title="🌤️ 新增/編輯即時天氣預警"):
+class WeatherTriggerModal(discord.ui.Modal, title="🌤️ 新增/編輯即時天氣預警"):  # type: ignore[call-arg]
     """天氣預警與播報表單。"""
 
     city_input: Any = discord.ui.TextInput(
@@ -1349,9 +1349,9 @@ class SparkActionRunner:
             summary = ""
             if isinstance(res, str):
                 summary = res
-            elif hasattr(res, "content") and res.content:
-                summary = str(res.content)
-            if summary and getattr(self, "service", None):
+            elif res is not None and res.summary_text:
+                summary = str(res.summary_text)
+            if summary and self.service is not None:
                 self.service.update_trigger_memory(trigger.trigger_id, summary)
 
             return True
@@ -1397,9 +1397,9 @@ class SparkActionRunner:
             summary = ""
             if isinstance(res, str):
                 summary = res
-            elif hasattr(res, "content") and res.content:
-                summary = str(res.content)
-            if summary and getattr(self, "service", None):
+            elif res is not None and res.summary_text:
+                summary = str(res.summary_text)
+            if summary and self.service is not None:
                 self.service.update_trigger_memory(trigger.trigger_id, summary)
 
             return True
@@ -1490,7 +1490,7 @@ class SparkActionRunner:
 # 3. SparkCog 本體：斜線指令 (/spark) 與前綴 CLI 指令 (!spark)
 # ===========================================================================
 
-class SparkCog(commands.Cog, name="SparkCog"):
+class SparkCog(commands.Cog, name="SparkCog"):  # type: ignore[call-arg]
     """Spark 泛用條件推播系統 Cog。"""
 
     def __init__(

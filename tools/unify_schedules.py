@@ -109,9 +109,12 @@ def _trigger_schedule_fields(condition: dict[str, Any]) -> tuple[str, int | None
 
 
 def _trigger_row(trigger_id: str, data: dict[str, Any]) -> dict[str, Any]:
-    condition = data.get("condition") if isinstance(data.get("condition"), dict) else {}
-    action = data.get("action") if isinstance(data.get("action"), dict) else {}
-    payload = action.get("payload") if isinstance(action.get("payload"), dict) else {}
+    raw_condition = data.get("condition")
+    condition: dict[str, Any] = raw_condition if isinstance(raw_condition, dict) else {}
+    raw_action = data.get("action")
+    action: dict[str, Any] = raw_action if isinstance(raw_action, dict) else {}
+    raw_payload = action.get("payload")
+    payload: dict[str, Any] = raw_payload if isinstance(raw_payload, dict) else {}
     schedule_type, trigger_time, cron_expr = _trigger_schedule_fields(condition)
     content = str(data.get("message") or payload.get("query") or data.get("name") or "")
     return {

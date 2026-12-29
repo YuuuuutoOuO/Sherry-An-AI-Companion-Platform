@@ -35,10 +35,10 @@ class _BrokerAdapter:
         self.policy = policy
 
     async def run_with_policy(self, policy: Any, name: str, args: dict[str, Any]) -> str:
-        return await self.broker.run(policy or self.policy, name, args)
+        return str(await self.broker.run(policy or self.policy, name, args))
 
     async def run(self, name: str, args: dict[str, Any]) -> str:
-        return await self.broker.run(self.policy, name, args)
+        return str(await self.broker.run(self.policy, name, args))
 
 
 # cyber lane 只允許唯讀工具；和 AUTONOMOUS_POLICY 保持一致。

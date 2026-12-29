@@ -5,10 +5,7 @@
 
 from __future__ import annotations
 
-import asyncio
 import json
-import sqlite3
-import time
 from pathlib import Path
 from typing import Any
 from unittest.mock import AsyncMock, MagicMock
@@ -16,7 +13,7 @@ from unittest.mock import AsyncMock, MagicMock
 import pytest
 import settings
 from handlers.care.repository import CareRepository, CareSurferConfig
-from handlers.care.surfer import CandidateArticle, CareSurfer, SurferBroadcaster
+from handlers.care.surfer import CareSurfer, SurferBroadcaster
 from handlers.care.surfer_server import surfer_app
 from handlers.care.web import care_bp
 from handlers.memory import self_memory

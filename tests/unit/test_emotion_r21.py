@@ -16,7 +16,6 @@ from pathlib import Path
 import pytest
 
 from handlers.emotion.decay import (
-    DEFAULT_AXIS_HALF_LIFE,
     compute_decay_factor,
     decay_affect_state,
 )

@@ -1668,7 +1668,7 @@ class MusicHandler(commands.Cog):
 
             try:
                 # 重新連線語音頻道（開啟 self_deaf=True 以降低流量並防 UDP 阻斷）
-                new_vc = await target_channel.connect(reconnect=True, timeout=20.0, self_deaf=True)
+                await target_channel.connect(reconnect=True, timeout=20.0, self_deaf=True)
                 logger.info("語音非預期斷線自癒重連成功！(Guild: %s, Channel: %s)", guild_id, target_channel.name)
 
                 # 發送提示通知

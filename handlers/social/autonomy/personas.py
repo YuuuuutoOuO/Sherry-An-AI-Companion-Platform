@@ -9,6 +9,7 @@ Persona roster：雪莉（primary）與沙盒 NPC 的身分管理。
 
 from __future__ import annotations
 
+import builtins
 import logging
 import re
 from pathlib import Path
@@ -74,7 +75,7 @@ class PersonaRoster:
         records = self.repository.list_personas(channel_id, include_disabled=include_disabled)
         return [Persona.from_record(r) for r in records]
 
-    def group_personas(self, channel_id: int | str) -> list[Persona]:
+    def group_personas(self, channel_id: int | str) -> builtins.list[Persona]:
         """沙盒可發言的 NPC（不含雪莉）。"""
         return [
             p
@@ -145,7 +146,7 @@ class PersonaRoster:
     def disable(self, persona_key: str) -> bool:
         if str(persona_key).strip().lower() == PRIMARY_PERSONA_KEY:
             raise PersonaValidationError("不可停用 primary persona")
-        return self.repository.set_persona_enabled(persona_key, False)
+        return bool(self.repository.set_persona_enabled(persona_key, False))
 
     def soul_exists(self, soul_name: str) -> bool:
         try:

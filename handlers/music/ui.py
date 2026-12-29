@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 # 1. 點歌 / 貼網址 Modal
 # ===========================================================================
 
-class SongInputModal(ui.Modal, title="🎵 點播音樂 / 貼上 YouTube 網址"):
+class SongInputModal(ui.Modal, title="🎵 點播音樂 / 貼上 YouTube 網址"):  # type: ignore[call-arg]
     """彈出式點歌與 YouTube 網址輸入表單。"""
 
     query_input: Any = ui.TextInput(
@@ -84,7 +84,7 @@ class SongInputModal(ui.Modal, title="🎵 點播音樂 / 貼上 YouTube 網址"
 # 2. 時間軸指定跳轉 Modal
 # ===========================================================================
 
-class SeekTimeModal(ui.Modal, title="⏱️ 跳轉音樂時間軸"):
+class SeekTimeModal(ui.Modal, title="⏱️ 跳轉音樂時間軸"):  # type: ignore[call-arg]
     """彈出式跳轉時間軸輸入表單。"""
 
     target_time_input: Any = ui.TextInput(

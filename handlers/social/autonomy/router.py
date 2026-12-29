@@ -92,4 +92,5 @@ class SpeakerRouter:
             reply_to=reply_to,
             bubbles=bubbles,
         )
-        return await speaker.send(intent)
+        result: DeliveryResult = await speaker.send(intent)
+        return result

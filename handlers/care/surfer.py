@@ -16,10 +16,9 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
-import random
 import re
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime as dt, timezone, timedelta
 from pathlib import Path
 from typing import Any
@@ -43,7 +42,6 @@ from handlers.social.brain import (
     think,
 )
 from handlers.social.persona import build_dynamic_persona
-from handlers.social.utils import fetch_recent_script
 from handlers.spark.clients.rss_client import RssClient
 from handlers.spark.clients.web_monitor_client import WebMonitorClient
 from .repository import CareRepository, CareSurferConfig, get_care_repository, is_within_active_hours
@@ -629,14 +627,14 @@ def split_into_bubbles(text: str, max_bubbles: int = 3) -> list[str]:
 
     # 1. 若內容已有自然換行
     raw_lines = [clean_cyber_bubble(line) for line in clean.splitlines() if line.strip()]
-    raw_lines = [l for l in raw_lines if l]
+    raw_lines = [line for line in raw_lines if line]
     if 1 < len(raw_lines) <= max_bubbles:
         return _expand_long_bubbles(raw_lines, max_bubbles=max_bubbles)
     elif len(raw_lines) > max_bubbles:
         first = raw_lines[:max_bubbles - 1]
         last = " ".join(raw_lines[max_bubbles - 1:])
         return _expand_long_bubbles(
-            [l for l in first + [clean_cyber_bubble(last)] if l],
+            [line for line in first + [clean_cyber_bubble(last)] if line],
             max_bubbles=max_bubbles,
         )
 
@@ -656,7 +654,7 @@ def split_into_bubbles(text: str, max_bubbles: int = 3) -> list[str]:
             first = chunks[:max_bubbles - 1]
             last = "".join(chunks[max_bubbles - 1:])
             return _expand_long_bubbles(
-                [l for l in first + [clean_cyber_bubble(last)] if l],
+                [line for line in first + [clean_cyber_bubble(last)] if line],
                 max_bubbles=max_bubbles,
             )
 
@@ -675,7 +673,7 @@ def split_into_bubbles(text: str, max_bubbles: int = 3) -> list[str]:
                 first = c_chunks[:max_bubbles - 1]
                 last = " ".join(c_chunks[max_bubbles - 1:])
                 return _expand_long_bubbles(
-                    [l for l in first + [clean_cyber_bubble(last)] if l],
+                    [line for line in first + [clean_cyber_bubble(last)] if line],
                     max_bubbles=max_bubbles,
                 )
 
@@ -1221,7 +1219,8 @@ class CareSurfer:
                     uid = str(author.id)
                     name = getattr(author, "display_name", "") or getattr(author, "name", "") or f"群友 ({uid})"
                     try:
-                        pref = self.repository.get_preference(uid, guild_id=str(getattr(channel, "guild", {}).id or ""))
+                        guild_obj = getattr(channel, "guild", None)
+                        pref = self.repository.get_preference(uid, guild_id=str(getattr(guild_obj, "id", "") or ""))
                         if pref.frequency == "off":
                             continue
                     except Exception:
@@ -1656,8 +1655,9 @@ class CareSurfer:
                     )
                     await asyncio.to_thread(
                         record_self_action,
+                        tool="mind_monologue",
+                        summary="沉澱自我記憶與生活日記",
                         verb="自發思考",
-                        target="沉澱自我記憶與生活日記",
                         status="success",
                         detail={"mode": "mind_monologue", "silent": is_silent, "share_desire": share_desire},
                         db_path=self.self_memory_db_path,
@@ -1768,10 +1768,10 @@ class CareSurfer:
                     brain_cog = bot.get_cog("BotBrain") if bot and hasattr(bot, "get_cog") else None
                     if brain_cog and hasattr(brain_cog, "enqueue_task"):
                         done_event = asyncio.Event()
-                        holder: list[str] = [""]
+                        lurk_holder: list[str] = [""]
 
                         async def _on_lurk_done(res: str) -> None:
-                            holder[0] = res
+                            lurk_holder[0] = res
                             done_event.set()
 
                         task = InferenceTask(
@@ -1786,7 +1786,7 @@ class CareSurfer:
                         await brain_cog.enqueue_task(task)
                         try:
                             await asyncio.wait_for(done_event.wait(), timeout=30.0)
-                            thought, post_text = lurk_action.parse(holder[0])
+                            thought, post_text = lurk_action.parse(lurk_holder[0])
                         except Exception as exc:
                             logger.debug("[CareSurfer] lurk_chat 推論略過: %s", exc)
 
@@ -1878,7 +1878,7 @@ class CareSurfer:
                         "channel_id": config.sandbox_channel_id,
                         "live_stats": stats,
                         "self_memory_entry": {"reading_id": None, "episode_ids": []},
-                        "message": f"窺屏接話完成！已發布 {len(bubbles)} 則口語短句。" if not dry_run else f"窺屏接話預覽完成（Dry-run）！",
+                        "message": f"窺屏接話完成！已發布 {len(bubbles)} 則口語短句。" if not dry_run else "窺屏接話預覽完成（Dry-run）！",
                     }
                     await self.broadcaster.broadcast("completed", result_payload)
                     return result_payload
@@ -2355,7 +2355,7 @@ class CareSurfer:
                 )
 
                 done_event = asyncio.Event()
-                holder: list[dict[str, Any] | None] = [None]
+                surfer_holder: list[dict[str, Any] | None] = [None]
 
                 async def _on_inference_done(reply: str) -> None:
                     try:
@@ -2367,7 +2367,7 @@ class CareSurfer:
                             if lines and lines[-1].startswith("```"):
                                 lines = lines[:-1]
                             cleaned = "\n".join(lines).strip()
-                        holder[0] = json.loads(cleaned)
+                        surfer_holder[0] = json.loads(cleaned)
                     except Exception as err:
                         logger.warning("[CareSurfer] LLM 回應 JSON 解析失敗: %s (Raw: %s)", err, reply[:100])
                     finally:
@@ -2392,7 +2392,7 @@ class CareSurfer:
                 target_uid = matches[0]["user_id"] if matches and tag_mode != "none" else ""
                 target_name = matches[0]["user_name"] if matches and tag_mode != "none" else ""
                 tag_prefix = f"<@{target_uid}> " if target_uid else ""
-                parsed = holder[0] or {}
+                parsed = surfer_holder[0] or {}
 
             sel_idx = max(0, min(int(parsed.get("selected_index", 0)), len(candidates) - 1))
             selected_cand = candidates[sel_idx]

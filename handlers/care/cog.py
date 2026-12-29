@@ -20,7 +20,7 @@ from discord.ext import commands, tasks
 
 from .engine import CareEngine
 from .repository import is_within_active_hours
-from .surfer import CareSurfer, is_channel_unanswered
+from .surfer import is_channel_unanswered
 
 logger = logging.getLogger(__name__)
 
@@ -33,7 +33,7 @@ _FREQUENCY_LABELS = {
 }
 
 
-class CareCog(commands.Cog, name="CareCog"):
+class CareCog(commands.Cog, name="CareCog"):  # type: ignore[call-arg]
     """主動關懷的使用者設定與管理報表。"""
 
     care = app_commands.Group(name="care", description="💗 主動關懷設定與回饋報表")
@@ -525,7 +525,7 @@ class CareCog(commands.Cog, name="CareCog"):
             roast_cog = self.bot.get_cog("RoastCog")
             if roast_cog:
                 from handlers.roast.manager import roast_manager
-                if roast_manager.match_rule(message.content or ""):
+                if roast_manager.find_matching_rules(message.content or ""):
                     return
 
             # 3. 允許主動講話時段檢查（防半夜擾民）：
@@ -660,7 +660,7 @@ class CareCog(commands.Cog, name="CareCog"):
                             gate=decision.gate,
                         )
                         return
-                    sent = await send_cyber_bubbles(message.channel, bubbles, reply_to=message)
+                    await send_cyber_bubbles(message.channel, bubbles, reply_to=message)
                     update_bot_speak_timestamp(cid_str, target_author_id=message.author.id)
                     if hasattr(self, "followup_scanner"):
                         await self.followup_scanner.on_bot_spoke(cid_str, self.bot)

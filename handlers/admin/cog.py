@@ -14,7 +14,7 @@ from handlers.social.utils import is_admin_user
 
 logger = logging.getLogger(__name__)
 
-class ConfigModal(discord.ui.Modal, title='修改設定'):
+class ConfigModal(discord.ui.Modal, title='修改設定'):  # type: ignore[call-arg]
     new_value: Any = discord.ui.TextInput(
         label='新數值',
         style=discord.TextStyle.short,

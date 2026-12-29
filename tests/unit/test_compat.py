@@ -48,7 +48,6 @@ async def test_async_timeout_expired() -> None:
 @pytest.mark.asyncio
 async def test_async_timeout_shim_no_recursion(monkeypatch: pytest.MonkeyPatch) -> None:
     """模擬 Python 3.10 無原生 timeout 時，呼叫 async_timeout 與 asyncio.timeout 不應遞迴崩潰。"""
-    import core.compat
     monkeypatch.setattr(core.compat, "_NATIVE_ASYNCIO_TIMEOUT", None)
     # 呼叫 async_timeout
     async with core.compat.async_timeout(0.5):

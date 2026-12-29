@@ -100,7 +100,7 @@ class DeepSearchEngine(IDeepSearchEngine):
 
         thought_logs: list[ThoughtLogEntry] = []
         collected_sources: list[SourceDoc] = []
-        dimension_notes: list[dict[str, str]] = []
+        dimension_notes: list[dict[str, Any]] = []
         seen_urls: set[str] = set()
 
         try:

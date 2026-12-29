@@ -30,8 +30,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -r requirements.txt
-          pip install pytest
+          grep -v '^discord-ext-voice-recv' requirements.txt > /tmp/requirements-ci.txt
+          pip install -r /tmp/requirements-ci.txt
+          pip install --no-deps "discord-ext-voice-recv>=0.5.2a179"
+          pip install pytest pytest-asyncio
       - name: Run unit tests
         run: pytest tests/unit -q
 

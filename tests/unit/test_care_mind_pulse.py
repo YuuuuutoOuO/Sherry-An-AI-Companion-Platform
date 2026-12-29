@@ -6,15 +6,14 @@
 
 from __future__ import annotations
 
-import asyncio
 from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 from quart import Quart
 
-from handlers.care.repository import CareRepository, CareSurferConfig, is_within_active_hours
-from handlers.care.surfer import CareSurfer, get_mind_state, decay_mind_state, replenish_mind_state
+from handlers.care.repository import CareRepository, is_within_active_hours
+from handlers.care.surfer import CareSurfer
 from handlers.care.web import care_bp, set_engine
 from handlers.memory import self_memory
 

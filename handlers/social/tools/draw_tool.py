@@ -45,7 +45,7 @@ class DrawControlView(discord.ui.View):
             return
             
         # 在 Python 中類別的作用域限制，所以把 Modal 放在方法內
-        class PromptModal(discord.ui.Modal, title="修改畫圖提示詞"):
+        class PromptModal(discord.ui.Modal, title="修改畫圖提示詞"):  # type: ignore[call-arg]
             prompt_input = discord.ui.TextInput[Any](
                 label="想畫什麼呢？",
                 style=discord.TextStyle.long,
@@ -328,7 +328,7 @@ class DrawTool(BaseTool):
                     if "image" in content_type or "application/octet-stream" in content_type:
                         data = await resp.read()
                         logger.info("DrawTool: HF Animagine 生成成功 (%d bytes)", len(data))
-                        return data
+                        return bytes(data)
                     else:
                         # 可能是 JSON 錯誤訊息
                         err = await resp.text()
@@ -415,7 +415,7 @@ class DrawTool(BaseTool):
                 if resp.status == 200:
                     data = await resp.read()
                     logger.info(f"Pollinations.ai 生成成功 ({len(data)} bytes)")
-                    return data
+                    return bytes(data)
                 else:
                     logger.error(f"Pollinations.ai 錯誤: HTTP {resp.status}")
                     return None

@@ -6,7 +6,7 @@ import pytest
 
 if "yt_dlp" not in sys.modules:
     try:
-        import yt_dlp
+        import yt_dlp  # noqa: F401
     except ImportError:
         sys.modules["yt_dlp"] = MagicMock()
 

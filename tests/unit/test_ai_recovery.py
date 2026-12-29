@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import asyncio
 import time
-from typing import Any
 from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 
@@ -76,7 +75,7 @@ def test_registry_register_and_unregister() -> None:
     assert registry.get("task-1") == t1
     assert len(registry.list_all()) == 1
 
-    t2 = registry.register(
+    registry.register(
         task_id="task-2",
         channel_id=101,
         message_id=201,

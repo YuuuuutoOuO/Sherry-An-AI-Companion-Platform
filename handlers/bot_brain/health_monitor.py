@@ -104,7 +104,7 @@ class HealthMonitor(commands.Cog):
             if not self._session or self._session.closed:
                 self._session = aiohttp.ClientSession()
             async with self._session.get(settings.OLLAMA_BASE_URL, timeout=aiohttp.ClientTimeout(total=settings.HEALTH_CHECK_TIMEOUT)) as resp:
-                return resp.status == 200
+                return bool(resp.status == 200)
         except Exception:
             logger.debug("HealthMonitor: Ollama ping 失敗", exc_info=True)
             return False

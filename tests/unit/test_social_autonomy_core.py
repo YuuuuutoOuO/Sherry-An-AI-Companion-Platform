@@ -18,7 +18,7 @@ import io
 import time
 import types
 from pathlib import Path
-from unittest.mock import AsyncMock, MagicMock
+from unittest.mock import MagicMock
 
 import pytest
 
@@ -542,6 +542,5 @@ def test_turn_rules_block_same_speaker_and_streak(repo: CareRepository):
 
 
 def test_turn_similarity_guard():
-    scheduler = TurnScheduler.__new__(TurnScheduler)
     assert TurnScheduler.is_too_similar("笑死這什麼鬼", "笑死這什麼鬼啦") is True
     assert TurnScheduler.is_too_similar("完全不一樣的開頭", "笑死這什麼鬼啦") is False

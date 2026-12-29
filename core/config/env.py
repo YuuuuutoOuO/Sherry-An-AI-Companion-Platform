@@ -22,8 +22,8 @@ def load_env_file(dotenv_path: Path | str | None = None) -> bool:
     """
     try:
         if dotenv_path:
-            return load_dotenv(dotenv_path=dotenv_path, override=True, encoding="utf-8")
-        return load_dotenv(override=True, encoding="utf-8")
+            return bool(load_dotenv(dotenv_path=dotenv_path, override=True, encoding="utf-8"))
+        return bool(load_dotenv(override=True, encoding="utf-8"))
     except Exception:
         return False
 

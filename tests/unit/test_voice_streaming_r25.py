@@ -10,8 +10,6 @@ R25: 多模態 M3（低延遲對話與串流管線）單元測試。
 from __future__ import annotations
 
 import asyncio
-from unittest.mock import MagicMock
-import pytest
 
 from handlers.voice.stream_pipeline import (
     BargeInController,

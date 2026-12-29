@@ -101,7 +101,7 @@ def clamp_interval_minutes(
     if mode not in ("interval", "periodic"):
         return updated
     try:
-        minutes = int(updated.get("interval_minutes", 60))
+        minutes = int(str(updated.get("interval_minutes", 60)))
     except (TypeError, ValueError):
         minutes = 60
     floor = interval_floor_minutes(action)

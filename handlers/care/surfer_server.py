@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import asyncio
 import hmac
-import json
 import logging
 import os
 import secrets
@@ -25,8 +24,8 @@ import uvicorn
 
 import settings
 from core.error_report import safe_error_payload
-from .repository import CareRepository, get_care_repository
-from .surfer import CareSurfer, SurferBroadcaster, get_surfer_broadcaster
+from .repository import get_care_repository
+from .surfer import CareSurfer, get_surfer_broadcaster
 
 logger = logging.getLogger(__name__)
 
@@ -160,11 +159,11 @@ async def surfer_index() -> str:
     repo = get_care_repository()
     config = await asyncio.to_thread(repo.get_surfer_config)
     broadcaster = get_surfer_broadcaster()
-    return await render_template(
+    return str(await render_template(
         "surfer_live.html",
         config=config.to_dict(),
         snapshot=broadcaster.last_session_snapshot,
-    )
+    ))
 
 
 @surfer_app.route("/api/surfer/state", methods=["GET"])
@@ -252,8 +251,8 @@ async def start_surfer_server_async(host: str = "0.0.0.0", port: int | None = No
     ssl_key = None
     if use_https:
         try:
-            from web_ui.server import _ensure_self_signed_cert
-            ssl_cert, ssl_key = _ensure_self_signed_cert()
+            from core.ssl_cert import ensure_self_signed_cert
+            ssl_cert, ssl_key = ensure_self_signed_cert()
         except Exception as exc:
             logger.warning("[CareSurferServer] 取得 SSL 憑證失敗，將回退至 HTTP: %s", exc)
             use_https = False

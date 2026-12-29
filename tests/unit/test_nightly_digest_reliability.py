@@ -59,6 +59,9 @@ def _safe_pipeline() -> Iterator[dict[str, MagicMock]]:
             "save_user_memory": stack.enter_context(patch.object(nc, "save_user_memory")),
             "mark_date_processed": stack.enter_context(patch.object(nc, "mark_date_processed")),
             "record_world_retry": stack.enter_context(patch.object(nc, "_record_world_retry")),
+            "self_diary_digest": stack.enter_context(
+                patch.object(nc.NightlyDigest, "_run_self_diary_digest", new_callable=AsyncMock)
+            ),
             "decay_memories": stack.enter_context(
                 patch.object(nc, "decay_memories", return_value=0)
             ),

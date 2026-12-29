@@ -14,7 +14,7 @@ import sqlite3
 import threading
 from collections.abc import Iterator, MutableMapping
 from pathlib import Path
-from typing import Any, Generic, TypeVar
+from typing import Any, Generic, TypeVar, cast
 
 import settings
 
@@ -70,7 +70,6 @@ class SQLiteJSONMap(MutableMapping[K, V], Generic[K, V]):
             return raw
 
     def __getitem__(self, key: K) -> V:
-        import time
 
         with self._lock:
             row = self._conn.execute(
@@ -79,7 +78,7 @@ class SQLiteJSONMap(MutableMapping[K, V], Generic[K, V]):
             ).fetchone()
         if row is None:
             raise KeyError(key)
-        return json.loads(row[0])
+        return cast(V, json.loads(row[0]))
 
     def __setitem__(self, key: K, value: V) -> None:
         import time

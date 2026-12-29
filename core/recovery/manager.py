@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from typing import Any
 
 from core.db import checkpoint_all_dbs
 from core.recovery.base import Recoverable

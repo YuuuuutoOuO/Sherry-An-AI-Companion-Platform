@@ -12,7 +12,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-from handlers.care.repository import CareRepository, CareSurferConfig
+from handlers.care.repository import CareRepository
 from handlers.care.surfer import CareSurfer
 
 
@@ -34,9 +34,9 @@ async def test_surf_once_injects_channel_history_into_care_poke(temp_repo: CareR
     """測試 care_poke 能取得頻道上下文與指名對象，並在 Prompt 中融入對話記錄。"""
     temp_repo.update_surfer_config(enabled=True, sandbox_channel_id="123456", tag_mode="interest_match")
     # 加入一筆待回訪話題
-    topic_id = temp_repo.add_topic(user_id="999888", topic="提到最近在倒數日子，壓力很大")
+    temp_repo.add_topic(user_id="999888", topic="提到最近在倒數日子，壓力很大")
 
-    surfer = CareSurfer(temp_repo)
+    surfer = CareSurfer(temp_repo, self_memory_db_path=temp_repo.db_path.parent / "self_memory.db")
 
     mock_bot = MagicMock()
     mock_channel = MagicMock()
@@ -93,7 +93,7 @@ async def test_surf_once_injects_channel_history_into_care_poke(temp_repo: CareR
 async def test_surf_once_injects_channel_history_into_surf_gossip(temp_repo: CareRepository):
     """測試 surf_gossip 能帶入頻道上下文，讓衝浪發文具備對話銜接與多元破冰能力。"""
     temp_repo.update_surfer_config(enabled=True, sandbox_channel_id="123456", tag_mode="none")
-    surfer = CareSurfer(temp_repo)
+    surfer = CareSurfer(temp_repo, self_memory_db_path=temp_repo.db_path.parent / "self_memory.db")
 
     mock_bot = MagicMock()
     mock_channel = MagicMock()
@@ -147,7 +147,7 @@ async def test_daily_vibe_uses_brain_initiate_with_channel_context(temp_repo: Ca
         sandbox_channel_id="123456",
         behavior_mode="daily_vibe",
     )
-    surfer = CareSurfer(temp_repo)
+    surfer = CareSurfer(temp_repo, self_memory_db_path=temp_repo.db_path.parent / "self_memory.db")
 
     mock_bot = MagicMock()
     mock_channel = MagicMock()

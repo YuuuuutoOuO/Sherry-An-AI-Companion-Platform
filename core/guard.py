@@ -119,6 +119,7 @@ class CoreGuard:
     """微核心安全防護與異常調度守衛。"""
 
     def __init__(self) -> None:
+        self._user_call_history: RateLimitStore | dict[str, list[float]]
         try:
             self._user_call_history = RateLimitStore("core_guard_rate")
         except Exception as exc:  # pragma: no cover - 磁碟不可用時降級

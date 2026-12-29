@@ -32,7 +32,7 @@ def _retry_delay_seconds(attempt: int, base_delay: float, max_delay: float = 30.
         return 0.0
     exponential = base_delay * (2 ** max(0, attempt - 1))
     capped = min(exponential, max(0.0, max_delay))
-    return capped * random.uniform(0.8, 1.2)
+    return float(capped * random.uniform(0.8, 1.2))
 
 
 def _worker_backoff_delay(failures: int, base: float = 0.5, cap: float = 60.0) -> float:
@@ -40,7 +40,7 @@ def _worker_backoff_delay(failures: int, base: float = 0.5, cap: float = 60.0) -
     if failures <= 0:
         return 0.0
     delay = min(base * (2 ** (failures - 1)), max(base, cap))
-    return delay * random.uniform(0.85, 1.15)
+    return float(delay * random.uniform(0.85, 1.15))
 
 
 def _is_cloud_model(model_name: str) -> bool:
@@ -292,7 +292,7 @@ class BotBrain(commands.Cog):
             user_id=user_id,
         )
         await self.enqueue_task(task)
-        return await asyncio.wait_for(fut, timeout=timeout)
+        return str(await asyncio.wait_for(fut, timeout=timeout))
 
     def get_pending_tasks(self) -> list[dict[str, Any]]:
         """回傳目前在 PriorityQueue 內排隊等待大腦推理的任務列表。"""

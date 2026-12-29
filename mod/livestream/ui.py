@@ -20,7 +20,7 @@ logger = logging.getLogger(__name__)
 # 1. 播片 Modal
 # ===========================================================================
 
-class StreamPlayModal(ui.Modal, title="🎬 直播大螢幕 — 點播影片 / 串流"):
+class StreamPlayModal(ui.Modal, title="🎬 直播大螢幕 — 點播影片 / 串流"):  # type: ignore[call-arg]
     """彈出式直播影片播放表單。"""
 
     video_input: Any = ui.TextInput(

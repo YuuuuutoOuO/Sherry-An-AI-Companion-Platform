@@ -664,10 +664,10 @@ async def handle_response_cache_headers(response: Response) -> Response:
 
 @app.route("/")
 async def index() -> str:
-    return await render_template(
+    return str(await render_template(
         "index.html",
         live2d_enabled=getattr(settings, "WEB_UI_LIVE2D_ENABLED", True) is True,
-    )
+    ))
 
 
 _SW_JS_CACHE: dict[str, tuple[int, str]] = {}
@@ -2494,11 +2494,11 @@ async def _async_get_background_metrics() -> dict[str, Any]:
             from handlers.spark.repository import SparkRepository
 
             spark_repo = SparkRepository()
-            all_triggers = spark_repo.get_all()
+            all_triggers = spark_repo.list_all()
             spark_stats["total_triggers"] = len(all_triggers)
             spark_stats["active_triggers"] = sum(
                 1
-                for t in all_triggers.values()
+                for t in all_triggers
                 if getattr(t, "is_active", True) and not getattr(t, "is_deleted", False)
             )
         except Exception as e:
@@ -2510,7 +2510,7 @@ async def _async_get_background_metrics() -> dict[str, Any]:
             from handlers.care.repository import CareRepository
 
             care_repo = CareRepository()
-            with sqlite3.connect(str(care_repo._db_path), timeout=3.0) as conn:
+            with sqlite3.connect(str(care_repo.db_path), timeout=3.0) as conn:
                 cur = conn.cursor()
                 cur.execute("SELECT COUNT(*) FROM care_preferences WHERE opted_in = 1")
                 care_stats["opted_in_users"] = int(cur.fetchone()[0])
@@ -3993,70 +3993,9 @@ def _ensure_self_signed_cert() -> tuple[str, str]:
     Returns:
         tuple[str, str]: Paths to (certfile, keyfile).
     """
-    ssl_dir = settings.DATA_DIR / "ssl"
-    ssl_dir.mkdir(parents=True, exist_ok=True)
-    cert_path = ssl_dir / "cert.pem"
-    key_path = ssl_dir / "key.pem"
+    from core.ssl_cert import ensure_self_signed_cert
 
-    if cert_path.exists() and key_path.exists():
-        return str(cert_path), str(key_path)
-
-    import datetime
-    import ipaddress
-    from cryptography import x509
-    from cryptography.hazmat.primitives import hashes, serialization
-    from cryptography.hazmat.primitives.asymmetric import rsa
-    from cryptography.x509.oid import NameOID
-
-    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
-    subject = issuer = x509.Name(
-        [
-            x509.NameAttribute(NameOID.COMMON_NAME, "Sherry Web UI"),
-        ]
-    )
-    now = datetime.datetime.now(datetime.timezone.utc)
-
-    san_list: list[x509.GeneralName] = [
-        x509.DNSName("localhost"),
-        x509.IPAddress(ipaddress.IPv4Address("127.0.0.1")),
-        x509.IPAddress(ipaddress.IPv4Address("0.0.0.0")),
-    ]
-
-    host_str = str(settings.WEB_UI_HOST).strip()
-    if host_str not in ("127.0.0.1", "0.0.0.0", "localhost"):
-        try:
-            san_list.append(x509.IPAddress(ipaddress.ip_address(host_str)))
-        except ValueError:
-            san_list.append(x509.DNSName(host_str))
-
-    cert = (
-        x509.CertificateBuilder()
-        .subject_name(subject)
-        .issuer_name(issuer)
-        .public_key(key.public_key())
-        .serial_number(x509.random_serial_number())
-        .not_valid_before(now)
-        .not_valid_after(now + datetime.timedelta(days=3650))
-        .add_extension(
-            x509.SubjectAlternativeName(san_list),
-            critical=False,
-        )
-        .sign(key, hashes.SHA256())
-    )
-
-    with open(key_path, "wb") as f:
-        f.write(
-            key.private_bytes(
-                encoding=serialization.Encoding.PEM,
-                format=serialization.PrivateFormat.TraditionalOpenSSL,
-                encryption_algorithm=serialization.NoEncryption(),
-            )
-        )
-
-    with open(cert_path, "wb") as f:
-        f.write(cert.public_bytes(serialization.Encoding.PEM))
-
-    return str(cert_path), str(key_path)
+    return ensure_self_signed_cert()
 
 
 # ---------------------------------------------------------------------------

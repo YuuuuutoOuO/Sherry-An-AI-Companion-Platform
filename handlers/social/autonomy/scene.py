@@ -98,7 +98,7 @@ class SceneManager:
         now: float | None = None,
     ) -> int:
         ts = time.time() if now is None else float(now)
-        return self.repository.add_scene_turn(
+        return int(self.repository.add_scene_turn(
             scene_id=int(scene.scene_id),
             channel_id=scene.channel_id,
             role="human",
@@ -107,7 +107,7 @@ class SceneManager:
             message_id=message_id,
             decision_id=None,
             now=ts,
-        )
+        ))
 
     def record_ai(
         self,
@@ -121,7 +121,7 @@ class SceneManager:
         now: float | None = None,
     ) -> int:
         ts = time.time() if now is None else float(now)
-        return self.repository.add_scene_turn(
+        return int(self.repository.add_scene_turn(
             scene_id=int(scene.scene_id),
             channel_id=scene.channel_id,
             role=role,
@@ -130,7 +130,7 @@ class SceneManager:
             message_id=message_id,
             decision_id=decision_id,
             now=ts,
-        )
+        ))
 
     def inspect(self, scene_id: int, *, limit: int = 50) -> SceneInspection:
         scene = self.repository.get_scene(scene_id)
@@ -147,7 +147,7 @@ class SceneManager:
         return _ai_consecutive(tuple(self.repository.list_scene_turns(scene_id, limit=50)))
 
     def close(self, scene_id: int, reason: str, *, status: str = "closed", now: float | None = None) -> bool:
-        return self.repository.close_scene(scene_id, reason=reason, status=status, now=now)
+        return bool(self.repository.close_scene(scene_id, reason=reason, status=status, now=now))
 
     def maybe_close_if_full(self, scene: Any, *, now: float | None = None) -> bool:
         if int(getattr(scene, "turns_used", 0)) >= int(getattr(scene, "max_turns", self.max_turns)):

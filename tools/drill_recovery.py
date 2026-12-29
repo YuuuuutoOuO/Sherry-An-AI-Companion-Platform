@@ -19,7 +19,6 @@ from datetime import datetime, timezone
 import json
 import logging
 from pathlib import Path
-import sqlite3
 import sys
 import tempfile
 

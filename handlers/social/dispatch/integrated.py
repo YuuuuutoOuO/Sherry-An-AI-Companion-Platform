@@ -66,16 +66,36 @@ class IntegratedStrategy(BaseDispatchStrategy):
         clean_query, active_vis = extract_vision_context(user_query, visual_context)
 
         recent_text = (full_context[-1500:] + "\n" + clean_query) if full_context else clean_query
+        server_id = str(message.guild.id) if message.guild else ""
         head_persona, tail_lore = build_dynamic_persona(
             recent_text,
             "CHAT",
             channel_id=channel_id,
-            server_id=str(message.guild.id) if message.guild else "",
+            server_id=server_id,
             user_query=clean_query,
             bot=bot,
-            guild_id=message.guild.id if message.guild else None,
+            guild_id=server_id or None,
+            include_memory=not bool(getattr(settings, "MEMORY_CONTEXT_OWNS_PERSONA_MEMORY", True)),
         )
-        memory_block = build_user_memory_block(bot, user_id, display_name, query_text=clean_query)
+        memory_block = ""
+        if bool(getattr(settings, "MEMORY_CONTEXT_SERVICE_ENABLED", True)):
+            try:
+                from handlers.memory.context_service import MemoryContextService
+
+                bundle = MemoryContextService.build(
+                    bot=bot,
+                    user_id=user_id,
+                    user_name=display_name,
+                    query=clean_query,
+                    channel_id=channel_id or "",
+                    guild_id=server_id,
+                    mode="mention",
+                )
+                memory_block = bundle.render()
+            except Exception as exc:
+                logger.debug("IntegratedStrategy: MemoryContextService 失敗，改用舊記憶注入: %s", exc)
+        if not memory_block:
+            memory_block = build_user_memory_block(bot, user_id, display_name, query_text=clean_query)
 
         if session and session.is_enabled:
             pre_steps: list[tuple[str, str] | tuple[str, str, int | None]] = []

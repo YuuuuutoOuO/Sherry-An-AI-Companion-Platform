@@ -149,9 +149,10 @@ async def trigger_deep_search_task() -> tuple[Response, int] | Response:
                 name=f"deep-search-web-standalone-{session_id}",
             )
             _standalone_tasks[session_id] = task
-            task.add_done_callback(
-                lambda done, sid=session_id: _discard_standalone_task(done, sid)
-            )
+            def _on_done(done: asyncio.Task[Any]) -> None:
+                _discard_standalone_task(done, session_id)
+
+            task.add_done_callback(_on_done)
 
         return jsonify({
             "status": "success",

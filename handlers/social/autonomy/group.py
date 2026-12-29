@@ -27,7 +27,6 @@ from .actions.prompts import (
     build_primary_group_prompt,
     extract_reply,
     format_roster_block,
-    format_scene_turns,
     parse_json_reply,
 )
 from .contracts import ChannelMode, DecisionAction, Persona, SocialEvent, TriggerType
@@ -198,7 +197,7 @@ class SandboxGroupRunner:
                 asyncio.create_task(self.broadcaster.broadcast("sandbox_killed", {"channel_id": str(channel_id)}))
             except Exception:
                 pass
-        return result
+        return dict(result)
 
     def snapshot(self, channel_id: int | str, *, config: Any | None = None) -> dict[str, Any]:
         """給 WebUI 的沙盒狀態快照。"""

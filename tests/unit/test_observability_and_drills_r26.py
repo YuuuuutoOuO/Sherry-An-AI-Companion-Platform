@@ -6,18 +6,13 @@ R26 驗收測試：觀測體系、PII 遮罩、背景指標與 D1-D3 災難還�
 from __future__ import annotations
 
 import asyncio
-import json
-from pathlib import Path
 import sqlite3
-import tempfile
-import pytest
 
 from core.autonomy_guard import global_autonomy_guard
 from core.db import backup_database, restore_database, verify_database_integrity
 from handlers.social.observability import (
     redact_pii,
     log_event,
-    log_error,
     get_observability_stats,
     flush_observability_logs,
 )

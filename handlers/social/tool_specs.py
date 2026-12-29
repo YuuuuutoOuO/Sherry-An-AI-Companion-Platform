@@ -111,7 +111,7 @@ def format_capability_hint(
         return ""
     allowed_names = {
         resolve_tool_name(str(item))
-        for item in allowed  # type: ignore[union-attr]
+        for item in allowed  # type: ignore[attr-defined]
         if str(item).strip()
     }
     available = [

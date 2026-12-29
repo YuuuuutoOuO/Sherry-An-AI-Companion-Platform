@@ -547,14 +547,14 @@ def _get_backup_key() -> bytes | None:
 
     try:
         BACKUP_DIR.mkdir(parents=True, exist_ok=True)
-        key = Fernet.generate_key()
+        key: bytes = Fernet.generate_key()
         key_file.write_bytes(key)
         try:
             os.chmod(key_file, 0o600)
         except OSError:
             pass
         print(f"🔑 [備份] 已產生備份加密金鑰: {key_file}")
-        return key
+        return bytes(key)
     except OSError:
         return None
 

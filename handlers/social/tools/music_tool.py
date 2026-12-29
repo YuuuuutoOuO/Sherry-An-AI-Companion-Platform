@@ -57,7 +57,6 @@ class MusicTool(BaseTool):
         Returns:
             標準 ToolResult 成果合約。
         """
-        silent = bool(kwargs.get("silent", False))
         brain_cog = bot.get_cog("BotBrain")
         handler_cog = bot.get_cog("MusicHandler")
         if not brain_cog or not handler_cog:

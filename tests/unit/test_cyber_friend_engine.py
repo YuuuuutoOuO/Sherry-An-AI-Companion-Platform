@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import asyncio
 import time
 from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock, patch
@@ -16,7 +15,6 @@ from handlers.care.surfer import (
     _gather_sherry_live_stats,
     clean_cyber_bubble,
     get_last_bot_speak_timestamp,
-    get_last_human_chatter_timestamp,
     is_channel_unanswered,
     split_into_bubbles,
     update_bot_speak_timestamp,

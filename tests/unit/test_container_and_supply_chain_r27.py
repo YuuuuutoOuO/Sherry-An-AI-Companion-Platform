@@ -16,8 +16,6 @@ except ImportError:
 
 from tools.audit_dependencies import (
     audit_requirements_lock,
-    audit_container_hardening,
-    _SECURITY_BASELINES,
 )
 
 _ROOT = Path(__file__).resolve().parent.parent.parent

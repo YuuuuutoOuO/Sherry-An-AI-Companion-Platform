@@ -10,7 +10,6 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
-import sqlite3
 import time
 from pathlib import Path
 from typing import Any
@@ -26,7 +25,8 @@ class RecoveryStorage:
     """狀態快照 SQLite 持久化儲存庫。"""
 
     def __init__(self, db_path: Path | str | None = None) -> None:
-        self.db_path = Path(db_path or getattr(settings, "STATE_RECOVERY_DB_PATH", settings.DATA_DIR / "sherry_recovery.db"))
+        default_path = getattr(settings, "STATE_RECOVERY_DB_PATH", None) or (settings.DATA_DIR / "sherry_recovery.db")
+        self.db_path = Path(db_path) if db_path is not None else Path(default_path)
         self._init_db()
 
     def _init_db(self) -> None:

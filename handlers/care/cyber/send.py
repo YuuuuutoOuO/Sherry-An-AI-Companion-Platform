@@ -12,6 +12,8 @@ logger = logging.getLogger(__name__)
 
 def _message_ts(message: Any) -> float:
     created = getattr(message, "created_at", None)
+    if created is None:
+        return time.time()
     try:
         return float(created.timestamp())
     except Exception:

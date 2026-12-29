@@ -28,7 +28,7 @@ logger = logging.getLogger(__name__)
 _TZ_TW = timezone(timedelta(hours=8))
 
 
-class StockTraderCog(commands.Cog, name="Sherry Stock Trader"):
+class StockTraderCog(commands.Cog, name="Sherry Stock Trader"):  # type: ignore[call-arg]
     """雪莉美股虛擬量化交易 Cog。"""
 
     def __init__(self, bot: commands.Bot) -> None:

@@ -146,7 +146,7 @@ class RoastManager:
                                 str(r["id"]),
                                 str(r["keyword"]),
                                 str(r["reply_guide"]),
-                                int(r.get("probability", 100)),
+                                int(str(r.get("probability", 100))),
                                 str(r.get("match_mode", "contains")),
                                 1 if r.get("enabled", True) else 0,
                             ))

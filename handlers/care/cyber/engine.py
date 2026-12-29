@@ -5,7 +5,6 @@ import logging
 import random
 import time
 from collections import deque
-from types import SimpleNamespace
 from typing import Any
 
 from .contracts import ChatEvent, RoomSnapshot
@@ -31,10 +30,13 @@ def event_from_message(message: Any, bot_user: Any = None, *, is_mentioned: bool
             is_reply_to_bot = True
 
     created_at = getattr(message, "created_at", None)
-    try:
-        ts = float(created_at.timestamp())
-    except Exception:
+    if created_at is None:
         ts = time.time()
+    else:
+        try:
+            ts = float(created_at.timestamp())
+        except Exception:
+            ts = time.time()
 
     attachments = tuple(
         str(getattr(item, "url", "") or "")
@@ -141,6 +143,8 @@ class CyberEngine:
         try:
             async for message in channel.history(limit=30):
                 created_at = getattr(message, "created_at", None)
+                if created_at is None:
+                    continue
                 try:
                     ts = float(created_at.timestamp())
                 except Exception:

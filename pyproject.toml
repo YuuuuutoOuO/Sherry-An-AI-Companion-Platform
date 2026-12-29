@@ -28,6 +28,7 @@ select = ["E4", "E7", "E9", "F"]
 "handlers/social/utils.py" = ["E402"]
 "web_ui/server.py" = ["E402"]
 "tests/**" = ["E402"]
+"tools/drill_recovery.py" = ["E402"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
