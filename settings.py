@@ -66,7 +66,7 @@ def get_available_soul_names() -> list[str]:
     return names if names else ["manosaba_sherry_default.md"]
 
 HEARTBEAT_PATH: Path = DATA_DIR / "heartbeat.md"
-DEFAULT_HEARTBEAT_CHANNEL_ID: int = int(os.getenv("DEFAULT_HEARTBEAT_CHANNEL_ID", "1519967448982487201"))
+DEFAULT_HEARTBEAT_CHANNEL_ID: int = int(os.getenv("DEFAULT_HEARTBEAT_CHANNEL_ID", "123456789012345678"))
 
 CHANNEL_VIBE_PATH: Path = DATA_DIR / "channel_vibe.json"
 
@@ -615,7 +615,7 @@ WEB_UI_HTTPS: bool = True
 WEB_UI_LIVE2D_ENABLED: bool = os.getenv("WEB_UI_LIVE2D_ENABLED", "True").lower() in ("true", "1", "yes", "on")
 WEB_UI_SSL_CERT: str | None = os.getenv("WEB_UI_SSL_CERT", None)
 WEB_UI_SSL_KEY: str | None = os.getenv("WEB_UI_SSL_KEY", None)
-WEB_UI_RADMIN_IP: str | None = os.getenv("WEB_UI_RADMIN_IP", "26.108.83.196")  # Radmin VPN IP for SSL SAN
+WEB_UI_RADMIN_IP: str | None = os.getenv("WEB_UI_RADMIN_IP", "127.0.0.1")  # Radmin VPN IP for SSL SAN
 WEB_UI_HTTP_TIMEOUT: float = 5.0
 
 # ---------------------------------------------------------------------------

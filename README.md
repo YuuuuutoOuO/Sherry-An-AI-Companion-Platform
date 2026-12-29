@@ -1,7 +1,7 @@
 # 🤖 橘雪莉 — Discord AI Companion & Agent Platform (v1.10.0)
 
 [![CI](https://github.com/YuuuuutoOuO/Sherry-An-AI-Companion-Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/YuuuuutoOuO/Sherry-An-AI-Companion-Platform/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)](LICENSE)
 
 一個擁有獨立靈魂、會讀空氣、懂得自我反思、精通深度探研與數位藝術創作的 Discord 虛擬實況群友與全能 AI 代理人。  
 基於 **discord.py 2.x** + **Sherry 微核心分層架構 (App / Core / Handlers / Mod)** + **8 大 LLM 推理引擎 (Ollama / LM Studio / vLLM / OpenRouter / OpenAI / Gemini / DeepSeek / Claude)** + **OneBrain-TwoLanes 雙軌架構** + **系統自癒與重啟復原框架 (Resilience & Recovery Framework)** + **asyncio 優先權佇列**，支援 Linux / Docker 容器化與 Windows 跨平台部署。具備 **L2 自主決策核心（說 / 安靜 / 晚點說）與內心戲歷史落盤**、**賽博群友 (Cyber Friend) v2 事件驅動引擎（追話寬限窗、連續訊息防抖、接話評分機制、影子模式）**、**次世代深色質感 Web 控制台 2.0 (Dark Cyber Aesthetic / Glassmorphism UI)**、**系統重啟狀態無痛自癒復原 (SQLite WAL 快照持久化、Crash-Loop 隔離防護、冪等開機對帳)**、**語音音樂播放斷點續播 (FFmpeg `-ss` 秒級接播、語音頻道自動重進、舊控制卡片清理)**、**未結案 AI 推演任務對帳 (熱重載自動續推、超時優雅除錯提示)**、**KV Cache 前綴嚴格對齊 (Prefix Caching)**、**全景組件效能監控與延遲微觀遙測 (APM)**、**條件觸發情報推播 (SPARK 核心)**、**視覺神經直出與發言隔離**、**即時動態思維鏈展開**、**地端深度研究**、**數位畫布創作**、**多元 Soul 人設與世界記憶** 與 **10 大擴充模組系統 (Mod System)**。
@@ -14,7 +14,7 @@
 |---|---|
 | 🤖 **L2 自主決策核心與內心戲 (L2 Autonomous Mind)** <br>`[v1.10 核心突破]` | **把「要不要開口」的決定權還給雪莉** · **模型自主裁決三種意圖** (`[[SPEAK]]` 正常發言 / `[[SILENT]]` 保持安靜 / `[[DELAY:N]]` 稍後再聊) · **自主動機動態寫入 Context** · **自主內心戲劇本 (`[[THINK: ...]]`) 與決策歷史落盤 (`data/cyber_autonomy.jsonl`)** · **連續發言與安靜自我節制與溫和提醒** |
 | 👥 **OneBrain-TwoLanes 與賽博群友 v2 (Cyber Friend v2)** <br>`[v1.10 核心突破]` | **單一大腦雙軌並行 (被動回應軌 Passive Lane vs 主動巡航軌 Proactive Lane)** · **事件驅動核心架構** · **連續訊息防抖與接話評分動態計算** · **追話寬限窗 (Follow-up Window)** 避免常規對話被插話門檻卡死 · **影子模式 (Shadow Mode)** 供靜默觀察與沙盒測試 · **跨重啟聯絡帳本** 確保發話額度不因重啟歸零 |
-| 🎨 **次世代深色質感 Web 控制台 (Dark Cyber WebUI 2.0)** <br>`[v1.10 核心升級]` | **全新主題樣式庫 (`theme.css`)** · **極致深色玻璃擬態 (Glassmorphism & Cyber Aesthetic)** · **全新雪莉去背形象看板娘** · **核心頁面全面重構** (側邊欄 Sidebar、頂部狀態列 Topbar、首頁儀表板 Dashboard、工作與自癒中樞 Tasks、毒舌吐槽 Roast、賽博群友 Care) · **自主決策卡片與內心戲動態檢視** · **PWA 離線快取適配** |
+| 🎨 **次世代深色質感 Web 控制台 (Dark Cyber WebUI 2.0)** <br>`[v1.10 核心升級]` | **全新主題樣式庫 (`theme.css`)** · **極致深色玻璃擬態 (Glassmorphism & Cyber Aesthetic)** · **核心頁面全面重構** (側邊欄 Sidebar、頂部狀態列 Topbar、首頁儀表板 Dashboard、工作與自癒中樞 Tasks、毒舌吐槽 Roast、賽博群友 Care) · **自主決策卡片與內心戲動態檢視** · **PWA 離線快取適配** |
 | 🛡️ **系統自癒與重啟復原 (Resilience & Recovery)** <br>`[v1.10 核心突破]` | **核心自癒框架 (`core/recovery/`)** · **高可用 SQLite WAL 狀態快照持久化 (`RecoveryStorage`)** · **開機自癒對帳引擎 (`BootReconciler`)** · **崩潰循環隔離防護 (Crash-Loop Protection，短時間連敗 ≥ 2 次自動隔離防重啟迴圈)** · **冪等單次對帳防護** · **`STATE_RECOVERY_ENABLED` 全域與 WebUI 線上切換** |
 | 🎵 **語音音樂播放斷點續播 (Music Recovery)** <br>`[v1.10 核心突破]` | **音樂狀態快照提供者 (`MusicRecoveryProvider`)** · **重啟自動重新加入 Discord 語音頻道** · **FFmpeg `-ss` 精確秒數斷點續播** · **舊控制卡片動態偵測與清理銷毀** · **語音異常斷線自癒與 FFmpeg 行程即時釋放** |
 | 🧠 **AI 推演對帳與中斷自癒 (AI Task Recovery)** <br>`[v1.10 核心突破]` | **進行中任務註冊中心 (`InFlightTaskRegistry`)** · **短暫重啟 (< 45s) 自動重算接續推演並原地覆寫解答** · **超時重啟 (> 45s) 優雅編輯消除殭屍 Loading 轉圈訊息** · **Semaphore 並發節流防風暴** · **自動修復與清除等待沙漏反應** |
@@ -500,7 +500,7 @@ Sherry-An-AI-Companion-Platform/
 ### 🎨 3. 次世代深色質感 Web 控制台 2.0 (Dark Cyber Aesthetic & Glassmorphism UI)
 - **全新現代主題樣式庫 (`theme.css`)**：全面導入深色毛玻璃（Glassmorphism）、微發光動態陰影、優雅字體階層與現代 CSS 變數設計。
 - **核心視圖全面重構**：
-  - **側邊欄 (Sidebar) & 頂部狀態列 (Topbar)**：全新去背雪莉看板娘形象、整合在線狀態微光指示與直覺功能導航。
+  - **側邊欄 (Sidebar) & 頂部狀態列 (Topbar)**：整合在線狀態微光指示與直覺功能導航。
   - **首頁儀表板 (Dashboard)**：系統負載、記憶體、GPU 顯存與推理即時狀態卡片重新佈局。
   - **工作與自癒中樞 (Tasks)**：結合大腦即時推演佇列與 SQLite WAL 自癒狀態總覽。
   - **賽博群友專區 (Care)**：新增自主狀態即時卡片、內心戲檢視抽屜與雙軌在線參數熱配置。
@@ -565,6 +565,16 @@ Sherry-An-AI-Companion-Platform/
   - `bot` · `applications.commands`
 - **Bot Permissions**：
   - Send Messages · Read Message History · Add Reactions · Embed Links · Attach Files · Connect · Speak · Use Slash Commands
+
+---
+
+## 🙏 素材來源與致謝 (Credits & Attributions)
+
+- **Web UI 雪莉 Live2D**：取自於 [Bilibili 影片 (BV1pbxnz5EvD)](https://www.bilibili.com/video/BV1pbxnz5EvD/)。相關素材之著作權歸原作者所有，本專案僅作非商業展示與技術交流用途。
+- **角色人設檔 (`file/soul/`) 與二次創作聲明**：
+  - **`manosaba_*.md`（共 14 份）**：《魔法少女的魔女審判》（魔法少女ノ魔女裁判）相關角色人設改寫，包含橘雪莉、櫻羽艾瑪、二階堂希羅、夏目安安、城崎諾亞、蓮見蕾雅、佐伯米莉亞、寶生瑪格、黑部奈乃香、紫藤亞里沙、遠野漢娜、澤渡可可、冰上梅露露、月代雪。
+  - **`other_doro_default.md`**：源自《勝利女神：妮姬》（GODDESS OF VICTORY: NIKKE）角色「桃樂絲（Dorothy）」之社群迷因二創形象（Doro）。
+  - 以上角色名稱、世界觀設定與相關衍生形象之智慧財產權均歸各原作權利人所有；本專案為非官方之個人技術展示與學習用途專案，與各原作官方無關。若權利人認為有任何侵權之虞，請來信告知，作者將於第一時間配合移除。
 
 ---
 

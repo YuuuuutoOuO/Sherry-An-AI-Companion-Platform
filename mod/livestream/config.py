@@ -74,7 +74,7 @@ SUPPORTED_VIDEO_EXTENSIONS: tuple[str, ...] = (
 # 直播即時聊天室與 Discord 頻道連動設定
 # ---------------------------------------------------------------------------
 DISCORD_CHAT_CHANNEL_ID: int = int(
-    os.getenv("LIVESTREAM_CHAT_CHANNEL_ID", "1519967448982487201")
+    os.getenv("LIVESTREAM_CHAT_CHANNEL_ID", "123456789012345678")
 )
 MAX_CHAT_HISTORY: int = int(os.getenv("LIVESTREAM_MAX_CHAT_HISTORY", "100"))
 

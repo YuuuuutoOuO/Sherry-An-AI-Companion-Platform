@@ -3,12 +3,12 @@ setlocal
 chcp 65001 > nul
 title 🌐 雪莉 Web 控制台快速啟動器
 
-set "TARGET_URL=https://26.108.83.196:8763"
+set "TARGET_URL=https://127.0.0.1:8763"
 
 :: 支援參數指定：stream / 8764 則開啟直播大螢幕
-if /i "%~1"=="stream" set "TARGET_URL=https://26.108.83.196:8764"
-if /i "%~1"=="8764"   set "TARGET_URL=https://26.108.83.196:8764"
-if /i "%~1"=="live"   set "TARGET_URL=https://26.108.83.196:8764"
+if /i "%~1"=="stream" set "TARGET_URL=https://127.0.0.1:8764"
+if /i "%~1"=="8764"   set "TARGET_URL=https://127.0.0.1:8764"
+if /i "%~1"=="live"   set "TARGET_URL=https://127.0.0.1:8764"
 
 echo 正在開啟雪莉 Web 控制台 (%TARGET_URL%)...
 

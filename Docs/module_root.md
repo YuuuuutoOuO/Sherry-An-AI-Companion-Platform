@@ -198,7 +198,7 @@ async def main() -> None
 | `SOUL_CONTENT` | `str` | `''` | L46 |
 | `CHANNEL_SOUL_MAP` | `dict[int, str]` | `{}` | L48 |
 | `HEARTBEAT_PATH` | `Path` | `DATA_DIR / 'heartbeat.md'` | L62 |
-| `DEFAULT_HEARTBEAT_CHANNEL_ID` | `int` | `int(os.getenv('DEFAULT_HEARTBEAT_CHANNEL_ID', '1519967448982487201'))` | L63 |
+| `DEFAULT_HEARTBEAT_CHANNEL_ID` | `int` | `int(os.getenv('DEFAULT_HEARTBEAT_CHANNEL_ID', '123456789012345678'))` | L63 |
 | `CHANNEL_VIBE_PATH` | `Path` | `DATA_DIR / 'channel_vibe.json'` | L65 |
 | `USER_MEMORY_PATH` | `Path` | `DATA_DIR / 'user_memory.json'` | L67 |
 | `USER_RELATIONS_PATH` | `Path` | `DATA_DIR / 'user_relations.json'` | L69 |
@@ -349,7 +349,7 @@ async def main() -> None
 | `WEB_UI_HTTPS` | `bool` | `True` | L513 |
 | `WEB_UI_SSL_CERT` | `str | None` | `os.getenv('WEB_UI_SSL_CERT', None)` | L514 |
 | `WEB_UI_SSL_KEY` | `str | None` | `os.getenv('WEB_UI_SSL_KEY', None)` | L515 |
-| `WEB_UI_RADMIN_IP` | `str | None` | `os.getenv('WEB_UI_RADMIN_IP', '26.108.83.196')` | L516 |
+| `WEB_UI_RADMIN_IP` | `str | None` | `os.getenv('WEB_UI_RADMIN_IP', '127.0.0.1')` | L516 |
 | `WEB_UI_HTTP_TIMEOUT` | `float` | `5.0` | L517 |
 | `YOUTUBE_COOKIES_PATH` | `Path` | `DATA_DIR / 'cookies.txt'` | L522 |
 | `MUSIC_PLAYLIST_MAX_ITEMS` | `int` | `int(os.getenv('MUSIC_PLAYLIST_MAX_ITEMS', '100'))` | L523 |

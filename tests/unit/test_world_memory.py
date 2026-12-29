@@ -130,15 +130,15 @@ def test_chat_logger_server_id_and_world_event_archiving(tmp_path: Path) -> None
     msg.clean_content = "大家今天一起玩楓之谷！"
     msg.author.id = 123456
     msg.author.display_name = "Yuuto"
-    msg.guild.id = 825626269747118091
+    msg.guild.id = 123456789012345678
 
     cl.append_chat_log(msg)
     cl.flush_chat_logs()
 
     today = cl._today_str()
-    records = cl.read_chat_log(today, server_id="825626269747118091")
+    records = cl.read_chat_log(today, server_id="123456789012345678")
     assert len(records) == 1
-    assert records[0]["server_id"] == "825626269747118091"
+    assert records[0]["server_id"] == "123456789012345678"
     assert "楓之谷" in records[0]["content"]
 
     # 測試其他伺服器查不到
@@ -151,12 +151,12 @@ def test_chat_logger_server_id_and_world_event_archiving(tmp_path: Path) -> None
         "CHAT",
         "群友們熱烈討論楓之谷",
         importance=4,
-        server_id="825626269747118091",
+        server_id="123456789012345678",
         date_str="2026-09-02",
     )
     assert ev_id is not None
-    added = wm.compress_daily_events("2026-09-02", server_id="825626269747118091")
+    added = wm.compress_daily_events("2026-09-02", server_id="123456789012345678")
     assert added == 1
 
-    snippet = wm.get_world_memory_snippet(days=7, server_id="825626269747118091")
+    snippet = wm.get_world_memory_snippet(days=7, server_id="123456789012345678")
     assert "熱烈討論楓之谷" in snippet

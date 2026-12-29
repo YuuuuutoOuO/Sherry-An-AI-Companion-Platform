@@ -24,9 +24,9 @@ def temp_repo(tmp_path: Path) -> CareRepository:
 def test_get_surfer_config_env_fallback(temp_repo: CareRepository):
     """測試資料庫中 sandbox_channel_id 為 0 時自動回退取用 settings.CARE_SURFER_CHANNEL_ID。"""
     with patch("handlers.care.repository.settings") as mock_settings:
-        mock_settings.CARE_SURFER_CHANNEL_ID = 1564914123966255205
+        mock_settings.CARE_SURFER_CHANNEL_ID = 123456789012345678
         cfg = temp_repo.get_surfer_config()
-        assert cfg.sandbox_channel_id == "1564914123966255205"
+        assert cfg.sandbox_channel_id == "123456789012345678"
 
 
 @pytest.mark.asyncio

@@ -65,7 +65,7 @@ CHECK_INTERVAL_MINUTES: int = int(os.getenv("SENTINEL_CHECK_INTERVAL_MINUTES", "
 # 推播目標頻道
 # ---------------------------------------------------------------------------
 TARGET_CHANNEL_ID: int = int(
-    os.getenv("SENTINEL_TARGET_CHANNEL_ID", "1519967448982487201")
+    os.getenv("SENTINEL_TARGET_CHANNEL_ID", "123456789012345678")
 )
 
 # ---------------------------------------------------------------------------

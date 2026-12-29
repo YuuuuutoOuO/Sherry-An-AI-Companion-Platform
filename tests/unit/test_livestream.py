@@ -38,7 +38,7 @@ def test_chat_message_creation_and_history(tmp_path: Path) -> None:
             content="Hello Sherry!",
             is_owner=False,
             badge="💬 觀眾",
-            channel_id="1519967448982487201",
+            channel_id="123456789012345678",
         )
 
         assert msg1.author_name == "Alice"

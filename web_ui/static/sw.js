@@ -13,7 +13,6 @@ const APP_SHELL = [
   '/static/theme.css?v=1',
   '/static/app.js?v=28',
   '/static/chart.min.js?v=1',
-  '/static/sherry_avatar_cutout.png',
   '/static/sherry_live2d.css?v=17',
   '/static/sherry_live2d.js?v=19',
 ];

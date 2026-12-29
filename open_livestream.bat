@@ -3,7 +3,7 @@ setlocal
 chcp 65001 > nul
 title 📺 雪莉直播大螢幕快速啟動器
 
-set "TARGET_URL=https://26.108.83.196:8764"
+set "TARGET_URL=https://127.0.0.1:8764"
 
 echo 正在開啟雪莉直播大螢幕 (%TARGET_URL%)...
 

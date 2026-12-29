@@ -45,10 +45,10 @@ DB_PATH: Path = DATA_DIR / "market_stock_bot.db"
 # 可透過 .env 覆寫，預設使用使用者指定的頻道 ID
 # ---------------------------------------------------------------------------
 STOCK_REPORT_CHANNEL_ID: int = int(
-    os.getenv("STOCK_REPORT_CHANNEL_ID", "1454419136808747091")
+    os.getenv("STOCK_REPORT_CHANNEL_ID", "123456789012345678")
 )
 PTCG_REPORT_CHANNEL_ID: int = int(
-    os.getenv("PTCG_REPORT_CHANNEL_ID", "1500385625126473738")
+    os.getenv("PTCG_REPORT_CHANNEL_ID", "123456789012345678")
 )
 
 # ---------------------------------------------------------------------------

@@ -37,7 +37,7 @@ def parse_heartbeat_markdown(file_path: Path) -> list[HeartbeatTask]:
                 "# Sherry Heartbeat Schedule\n\n"
                 "## 早上主動問候\n"
                 "- schedule_time: 08:30\n"
-                "- channel_id: 1519967448982487201\n"
+                "- channel_id: 123456789012345678\n"
                 "- prompt: 用橘雪莉元氣名偵探口吻跟大家說聲早安！\n"
             )
             file_path.write_text(default_content, encoding="utf-8")
@@ -64,7 +64,7 @@ def parse_heartbeat_markdown(file_path: Path) -> list[HeartbeatTask]:
 
         schedule_time = ""
         condition_quiet_minutes = 0
-        channel_id = getattr(settings, "DEFAULT_HEARTBEAT_CHANNEL_ID", 1519967448982487201)
+        channel_id = getattr(settings, "DEFAULT_HEARTBEAT_CHANNEL_ID", 123456789012345678)
         prompt = ""
         task_type = "time"
 
